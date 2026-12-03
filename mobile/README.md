@@ -7,7 +7,7 @@ appended to it at build time and turns the desktop window into a phone browser. 
 
 | | Android (`com.kampfguy.kompass`) | iPhone (`KampfGuy/kompass-ios`) | Web app (PWA) |
 |---|---|---|---|
-| What | real Android app (APK) | real iOS app (unsigned .ipa, you sideload it) | Kompass in Safari / Chrome, "Add to Home Screen" |
+| What | real Android app (APK) | real iOS app (unsigned .ipa, iOS 17+, you sideload it) | Kompass in Safari / Chrome, "Add to Home Screen" |
 | Web pages | native Android WebView per tab (Chromium) | native WKWebView per tab (Safari engine) | iframes — many big sites refuse, use "Open in Safari" |
 | Bridge | `KompassAndroid` (Java, `android/…/Bridge.java`) | same contract from Swift (`web-ios/ios-bridge.js` + `Bridge.swift`) | none (localStorage profile) |
 | Install | download the APK, allow "install unknown apps" | AltStore / SideStore / Sideloadly + free Apple ID (re-sign every 7 days) | open the URL, Share → Add to Home Screen |
