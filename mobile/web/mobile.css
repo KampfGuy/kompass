@@ -1,0 +1,113 @@
+/* Kompass for Android — loaded AFTER src/style.css in the phone/tablet build only.
+ * The desktop window (tab strip + toolbar + sidebar) becomes a phone browser: address bar on top, the page, and a
+ * bottom bar (Back, Forward, Home, Tabs, Menu). Hit targets >= 44 px, safe areas respected, no hover-only UI. */
+html, body { -webkit-tap-highlight-color:transparent; overscroll-behavior:none; }
+body { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+input, textarea, .ed-root, .dt-root, .ks-codebox, [contenteditable], .ks-page p, .ks-page .ks-label { -webkit-user-select:text; user-select:text; }
+* { -webkit-app-region:no-drag !important; }
+::-webkit-scrollbar { width:4px; height:4px; }
+
+.browser { padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); }
+
+/* ---------- top: just the address bar (desktop tab strip, nav buttons and tool buttons move to the bottom bar / menu) */
+.tabstrip, .navgroup, .toolgroup, .status { display:none !important; }
+.toolbar { padding:8px 10px; gap:8px; border-bottom:1px solid var(--line); }
+.omnibox { height:44px; border-radius:22px; }
+.omni-needle { margin-left:12px; }
+.address { font-size:16px; padding:8px 8px; min-width:0; }   /* 16px: no auto-zoom on focus */
+.star { font-size:20px; min-width:40px; min-height:40px; padding:0 8px; }
+.m-reload { color:var(--fg); font-size:19px; }
+.bookmarks { overflow-x:auto; overflow-y:hidden; padding:6px 10px; scrollbar-width:none; }
+.bm { font-size:14px; padding:7px 14px; flex:none; }
+.pw-bar, .upd-bar, .google-note { flex-wrap:wrap; font-size:14px; padding:8px 12px; gap:8px; }
+.view { border-top:0; }
+
+/* ---------- bottom bar */
+.mbar { flex:none; display:flex; justify-content:space-around; align-items:center; gap:0; background:var(--bar); border-top:1px solid var(--line); padding:4px 6px; min-height:56px; }
+.ks-button.mb { flex:1; max-width:84px; min-height:48px; background:transparent; border:0; color:var(--fg); font-size:28px; line-height:1; padding:0; border-radius:14px; }
+.ks-button.mb:active { background:var(--card2); }
+.ks-button.mb:disabled { opacity:.3; }
+.ks-button.mb-tabs { font-size:15px; font-weight:700; }
+.ks-button.mb-tabs::before { content:""; position:absolute; }
+.mb-tabs { position:relative; }
+.mb-tabs { box-shadow:inset 0 0 0 2px var(--fg); border-radius:8px !important; max-width:30px !important; min-height:30px !important; height:30px; margin:0 24px; }
+.ks-button.mb-menu { font-size:26px; font-weight:700; }
+
+/* ---------- bottom sheets: the quick menu and the tab switcher */
+.ks-popup.quick-menu, .ks-popup.m-sheet { left:0 !important; right:0 !important; bottom:0 !important; top:auto !important; width:auto !important; max-width:none !important; min-width:0 !important;
+  border-radius:22px 22px 0 0; padding:14px 14px calc(14px + env(safe-area-inset-bottom)); animation:sheet .16s ease-out !important; max-height:78vh; overflow-y:auto; box-shadow:0 -12px 50px rgba(0,0,0,.5); }
+@keyframes sheet { from { transform:translateY(40px); opacity:.4; } to { transform:none; opacity:1; } }
+.qm-head { font-size:14px; padding:2px 4px 10px; }
+.qm-grid { grid-template-columns:repeat(4, 1fr) !important; gap:8px !important; }
+.ks-button.qm-btn { min-height:72px; font-size:12px; padding:8px 2px; border-radius:16px; gap:4px; }
+.qm-ico { font-size:24px; }
+.m-sheet-head { align-items:center; gap:10px; padding:0 2px 10px; }
+.m-sheet-title { flex:1; font-weight:700; font-size:17px; }
+.m-newtab { min-height:40px; padding:8px 16px; font-size:15px; }
+.m-tablist { gap:8px; }
+.m-tabitem { align-items:center; gap:10px; background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:10px 6px 10px 14px; min-height:60px; }
+.m-tabitem.active { border-color:var(--acc); box-shadow:0 0 0 2px color-mix(in srgb, var(--acc) 35%, transparent); }
+.m-tabtext { flex:1; min-width:0; gap:2px; }
+.m-tabname { font-size:15px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.m-taburl { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ks-button.m-tabx { background:transparent; border:0; color:var(--muted); font-size:26px; min-width:44px; min-height:44px; padding:0; }
+.ks-popup { max-width:calc(100vw - 16px); }
+
+/* ---------- sidebar apps: slide-in drawer */
+.mainrow { position:relative; }
+.sidebar { position:fixed; left:0; top:0; bottom:0; width:min(300px, 84vw); flex:none; z-index:7000; padding-top:calc(8px + env(safe-area-inset-top)); box-shadow:12px 0 40px rgba(0,0,0,.45); }
+.m-scrim { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:6999; }
+.browser:has(.sidebar:not([hidden])) .m-scrim { display:block; }
+
+/* ---------- internal pages (home, settings, store, learn ...) */
+.ks-page { font-size:15px; -webkit-overflow-scrolling:touch; }
+.home-searchbar { width:min(640px, 92vw) !important; }
+.home-search { font-size:16px; }
+.tiles { max-width:100%; gap:10px; justify-content:center; }
+.tile { width:calc((100vw - 64px) / 4); min-width:68px; max-width:110px; height:auto; aspect-ratio:1; }
+.tile-icon { font-size:24px; } .tile-name { font-size:12px; }
+.feature { width:min(100%, 320px); }
+.ks-button, .pill { min-height:40px; }
+.ks-heading { font-size:22px; }
+
+/* ---------- ⚡ editor + DevTools: full screen on a phone */
+body.ed-open #app { width:100% !important; }
+.ed-root, .dt-root { width:100vw !important; max-width:100vw !important; left:0 !important; right:0 !important; }
+
+@media (min-width: 900px) {   /* tablets / landscape: a bit more room */
+  .tile { width:110px; }
+  .ks-popup.quick-menu, .ks-popup.m-sheet { left:auto !important; width:520px !important; border-radius:22px 22px 0 0; }
+  .qm-grid { grid-template-columns:repeat(6, 1fr) !important; }
+}
+
+/* ---------- narrow screens: two-column pages (settings, learn) stack; fixed widths become fluid */
+@media (max-width: 760px) {
+  .set-page, .learn-page { flex-direction:column !important; align-items:stretch; }
+  .set-side, .learn-side { width:auto; height:auto; position:static; flex-direction:row !important; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden;
+    padding:10px 12px; gap:6px; border-right:0; border-bottom:1px solid var(--line); align-items:center; scrollbar-width:none; }
+  .set-brand, .set-side-foot, .learn-progress, .learn-more-head { display:none !important; }
+  .learn-side > :first-child { display:none !important; }
+  .set-nav, .learn-item { flex:none; white-space:nowrap; padding:8px 12px; border:1px solid var(--line); border-radius:999px; }
+  .learn-item-title { font-size:13px; }
+  .set-main, .learn-main { padding:16px 14px 40px; max-width:100%; min-width:0; }
+  .set-card { padding:4px 14px 8px; }
+  .set-text { min-width:0; flex-basis:100%; }
+  .set-input { width:100%; }
+  .theme-card { width:calc(50% - 8px); }
+  .learn-title { font-size:26px; }
+  .video-card { min-width:0; }
+  .lesson { padding:14px; }
+  .serp { padding:10px 14px 40px; max-width:100%; }
+  .store-page { padding:16px 14px; }
+  .store-search { min-width:0; width:100%; }
+  .store-grid { grid-template-columns:1fr; }
+  .pw-site, .pw-user { width:auto; flex:1; min-width:0; }
+  .bld-name { width:120px; }
+  .home-foot { padding:0 12px; text-align:center; }
+}
+
+/* ---------- Kompass Web (PWA) tip */
+.pwa-tip { position:fixed; left:12px; right:12px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:9000; background:var(--card); color:var(--fg); border:1px solid var(--acc);
+  border-radius:16px; padding:14px 16px; font-size:14px; line-height:1.45; box-shadow:0 12px 40px rgba(0,0,0,.5); }
+.pwa-tip button { display:block; margin:10px 0 0 auto; min-height:38px; padding:6px 20px; border-radius:999px; border:0; font-weight:700; background:linear-gradient(135deg, var(--acc), var(--acc2)); color:#140d05; }
+.kvr-frame { background:#fff; }
